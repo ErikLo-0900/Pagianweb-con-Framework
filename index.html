@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>GameOn - Shoelace Mockup</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.15.0/cdn/themes/light.css" />
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.15.0/cdn/shoelace-autoloader.js"></script>
+  
+  <style>
+    /* Estilos personalizados mínimos para colores de marca y espaciados generales */
+    :root {
+      --color-primary-purple: #b37dff;
+      --color-dark-purple: #4a0080;
+    }
+    body {
+      font-family: var(--sl-font-sans);
+      margin: 0;
+      padding: 0;
+      background-color: #fafafa;
+    }
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 10px;
+    }
+    .top-bar {
+      background-color: var(--color-primary-purple);
+      color: white;
+      text-align: center;
+      padding: 8px;
+      font-size: var(--sl-input-font-size-small);
+    }
+    .header-nav {
+      background-color: var(--color-primary-purple);
+      border-radius: var(--sl-border-radius-pill);
+      padding: 5px 20px;
+      margin-top: 10px;
+    }
+    .banner-promocional {
+      border: 2px solid #e2d5f3;
+      border-radius: var(--sl-border-radius-x-large);
+      margin: 30px 0;
+      padding: 20px;
+      background: white;
+    }
+    .grid-productos, .grid-categorias {
+      display: grid;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .grid-productos { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+    .grid-categorias { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); text-align: center; }
+    
+    .seccion-consolas {
+      background-color: var(--color-dark-purple);
+      padding: 20px;
+      border-radius: var(--sl-border-radius-large);
+      color: white;
+      text-align: center;
+      margin: 30px 0;
+    }
+    .btn-consola {
+      display: block;
+      margin: 10px 0;
+      width: 100%;
+    }
+    footer {
+      background-color: var(--color-dark-purple);
+      color: white;
+      padding: 30px 20px;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    ⚡ <strong>¡OFERTA RELÁMPAGO!</strong> 25% de descuento en gran parte del catálogo
+  </div>
+
+  <div class="container">
+    
+    <header style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: 15px;">
+      <h1 style="margin: 0; font-size: 2rem; letter-spacing: 2px;">GAMEON</h1>
+      
+      <sl-input placeholder="Buscar..." clearable style="width: 250px;">
+        <sl-icon name="search" slot="prefix"></sl-icon>
+      </sl-input>
+
+      <div>
+        <sl-button variant="text">
+          <sl-icon name="person-circle" slot="prefix"></sl-icon><a href="Login.html"> Iniciar Sesión
+        </a></sl-button>
+        <sl-badge variant="danger" pill style="position: relative; top: -10px; left: 35px; z-index: 1;">0</sl-badge><a href="Carrito.html">
+        <sl-button variant="text" size="large">
+          <sl-icon name="cart3"></sl-icon>
+        </a></sl-button>
+      </div>
+    </header>
+
+    <nav class="header-nav" style="display: flex; justify-content: space-around; align-items: center;">
+      <sl-button variant="text" style="--sl-color-neutral-0: white; color: white;">INICIO</sl-button>
+      <sl-button variant="text" style="--sl-color-neutral-0: white; color: white;">PRODUCTOS</sl-button>
+      <sl-button variant="text" style="--sl-color-neutral-0: white; color: white;">ACERCA DE</sl-button>
+      <sl-button variant="text" style="--sl-color-neutral-0: white; color: white;">SOPORTE</sl-button>
+    </nav>
+
+    <section class="banner-promocional">
+      <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 250px; padding: 10px;">
+          <h2 style="font-size: 1.8rem; margin: 0;">Llévate Resident Evil 8 Village Con el 25%</h2>
+        </div>
+        <div style="padding: 10px;">
+          <sl-card style="width: 140px; --border-width: 0px;">
+            <img slot="image" src="img/re8.png" alt="Resident Evil Village" />
+          </sl-card>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h3>PRODUCTOS DESTACADOS</h3>
+      
+      <sl-button-group label="Filtro de productos">
+        <sl-button size="small" variant="neutral">Todos los Productos</sl-button>
+        <sl-button size="small">Videojuegos</sl-button>
+        <sl-button size="small">Figuras</sl-button>
+      </sl-button-group>
+
+      <div class="grid-productos">
+        
+        <sl-card class="card-overview" style="max-width: 220px;">
+          <img slot="image" src="img/R9.jpg" alt="RE9" />
+          <strong>Resident Evil 9 Requiem PS5</strong><br />
+          <small style="color: var(--sl-color-neutral-500);">Aventura / Survival</small>
+          <div slot="footer" style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: bold; color: var(--sl-color-success-600);">$600</span>
+            <sl-icon-button name="bag-plus" label="Añadir"></sl-icon-button>
+          </div>
+        </sl-card>
+
+        <sl-card class="card-overview" style="max-width: 220px;">
+          <img slot="image" src="img/GTAV.jpg" alt="GTA V" />
+          <strong>Grand Theft Auto V PS4</strong><br />
+          <small style="color: var(--sl-color-neutral-500);">Acción</small>
+          <div slot="footer" style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: bold; color: var(--sl-color-success-600);">$600</span>
+            <sl-icon-button name="bag-plus" label="Añadir"></sl-icon-button>
+          </div>
+        </sl-card>
+
+        <sl-card class="card-overview" style="max-width: 220px;">
+          <img slot="image" src="img/MarioK.jpg" alt="Mario Kart" />
+          <strong>Mario Kart 8 Deluxe NW</strong><br />
+          <small style="color: var(--sl-color-neutral-500);">Carreras</small>
+          <div slot="footer" style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: bold; color: var(--sl-color-success-600);">$600</span>
+            <sl-icon-button name="bag-plus" label="Añadir"></sl-icon-button>
+          </div>
+        </sl-card>
+
+        <sl-card class="card-overview" style="max-width: 220px;">
+          <img slot="image" src="img/MandoX.jpg" alt="Mando Xbox" />
+          <strong>Mando de Xbox One</strong><br />
+          <small style="color: var(--sl-color-neutral-500);">Accesorios</small>
+          <div slot="footer" style="display: flex; justify-content: space-between; align-items: center;">
+            <span style="font-weight: bold; color: var(--sl-color-success-600);">$600</span>
+            <sl-icon-button name="bag-plus" label="Añadir"></sl-icon-button>
+          </div>
+        </sl-card>
+
+      </div>
+    </section>
+
+    <section class="seccion-consolas">
+      <h3 style="margin-top: 0; color: white;">TODO LO QUE NECESITAS PARA EL GAMING</h3>
+      
+      <sl-button class="btn-consola" variant="primary" style="--sl-color-primary-600: #00439c; --sl-color-primary-500: #00439c;">
+        <sl-icon name="playstation" slot="prefix"></sl-icon> Playstation
+      </sl-button>
+
+      <sl-button class="btn-consola" variant="danger" style="--sl-color-danger-600: #e60012; --sl-color-danger-500: #e60012;">
+        <sl-icon name="nintendo-switch" slot="prefix"></sl-icon> Nintendo Switch
+      </sl-button>
+
+      <sl-button class="btn-consola" variant="success" style="--sl-color-success-600: #107c10; --sl-color-success-500: #107c10;">
+        <sl-icon name="xbox" slot="prefix"></sl-icon> Xbox
+      </sl-button>
+    </section>
+
+    <section style="margin: 40px 0;">
+      <div class="grid-categorias">
+        <div>
+          <sl-avatar image="https://via.placeholder.com/100?text=PS4" label="Playstation 4" style="--size: 5rem;"></sl-avatar>
+          <p style="font-size: var(--sl-input-font-size-small); margin-top: 5px;">Playstation4</p>
+        </div>
+        <div>
+          <sl-avatar image="https://via.placeholder.com/100?text=PS5" label="Playstation 5" style="--size: 5rem;"></sl-avatar>
+          <p style="font-size: var(--sl-input-font-size-small); margin-top: 5px;">Playstation5</p>
+        </div>
+        <div>
+          <sl-avatar image="https://via.placeholder.com/100?text=Switch" label="Nintendo Switch" style="--size: 5rem;"></sl-avatar>
+          <p style="font-size: var(--sl-input-font-size-small); margin-top: 5px;">Nintendo Switch</p>
+        </div>
+        <div>
+          <sl-avatar image="https://via.placeholder.com/100?text=Switch2" label="Nintendo Switch 2" style="--size: 5rem;"></sl-avatar>
+          <p style="font-size: var(--sl-input-font-size-small); margin-top: 5px;">Nintendo Switch2</p>
+        </div>
+        <div>
+          <sl-avatar image="https://via.placeholder.com/100?text=Xbox" label="Xbox" style="--size: 5rem;"></sl-avatar>
+          <p style="font-size: var(--sl-input-font-size-small); margin-top: 5px;">XBOX</p>
+        </div>
+        <div>
+          <sl-avatar image="https://via.placeholder.com/100?text=Figuras" label="Figuras" style="--size: 5rem;"></sl-avatar>
+          <p style="font-size: var(--sl-input-font-size-small); margin-top: 5px;">Figuras</p>
+        </div>
+      </div>
+    </section>
+
+  </div> <footer>
+    <div style="max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
+      <div>
+        <strong>Soporte</strong><br /><br />
+        <sl-button variant="text" size="small" style="--sl-color-neutral-0: white; color: white; padding: 0;">Formulario</sl-button>
+      </div>
+      
+      <div>
+        <strong>Contacto</strong><br /><br />
+        <small>Whatsapp: 3448900987</small><br />
+        <small>Teléfono: 3447657181</small>
+      </div>
+
+      <div>
+        <strong>Avisos de Privacidad</strong><br /><br />
+        <small>Avisos legales y uso de la marca</small>
+      </div>
+
+      <div>
+        <strong>Redes Sociales</strong><br /><br />
+        <div style="display: flex; gap: 10px;">
+          <sl-icon-button name="facebook" label="Facebook" style="font-size: 1.5rem; color: white;"></sl-icon-button>
+          <sl-icon-button name="twitter-x" label="Twitter X" style="font-size: 1.5rem; color: white;"></sl-icon-button>
+          <sl-icon-button name="instagram" label="Instagram" style="font-size: 1.5rem; color: white;"></sl-icon-button>
+          <sl-icon-button name="tiktok" label="TikTok" style="font-size: 1.5rem; color: white;"></sl-icon-button>
+        </div>
+      </div>
+    </div>
+    
+    <hr style="border: 0; border-top: 1px solid #6200a8; margin: 20px 0;" />
+    
+    <div style="max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; font-size: var(--sl-input-font-size-small);">
+      <span>©2025-2026 GameOn</span>
+      <span>México / Yahualica Jalisco</span>
+    </div>
+  </footer>
+
+</body>
+</html>
